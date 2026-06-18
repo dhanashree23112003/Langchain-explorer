@@ -1,0 +1,82 @@
+[
+  {
+    "question": "Why was LCEL (LangChain Expression Language) introduced?",
+    "ground_truth": "LCEL was introduced to replace the imperative chain syntax with a declarative pipe operator syntax, enabling better streaming, async support, and composability of chains."
+  },
+  {
+    "question": "Where is the retry logic for LLM calls in LangChain?",
+    "ground_truth": "The retry logic lives in langchain/schema/runnable/retry.py in the RunnableRetry class, which wraps any Runnable with configurable retry behavior."
+  },
+  {
+    "question": "What does _call_with_config do in LangChain?",
+    "ground_truth": "_call_with_config is a wrapper method on Runnable that handles callback events, config merging, and error propagation before every LLM invocation."
+  },
+  {
+    "question": "How does the AgentExecutor work in LangChain?",
+    "ground_truth": "AgentExecutor runs an agent in a loop, calling the agent to decide actions, executing those actions with tools, and feeding observations back until the agent produces a final answer or hits a step limit."
+  },
+  {
+    "question": "What is the BaseCallbackHandler used for?",
+    "ground_truth": "BaseCallbackHandler defines the interface for LangChain callbacks, providing hooks like on_llm_start, on_llm_end, on_chain_start, on_chain_end that fire at different points in the execution lifecycle."
+  },
+  {
+    "question": "How does streaming work in LangChain chains?",
+    "ground_truth": "Streaming in LangChain is supported via the stream() method on Runnables, which yields tokens or chunks as they are produced by the LLM rather than waiting for the full response."
+  },
+  {
+    "question": "What is the difference between a Chain and a Runnable in LangChain?",
+    "ground_truth": "Runnable is the modern interface introduced with LCEL that supports streaming, batching, and async. Chain is the older interface that Runnable replaces, though many Chain classes now inherit from both for backwards compatibility."
+  },
+  {
+    "question": "How are tools defined and used in LangChain agents?",
+    "ground_truth": "Tools in LangChain are defined using the Tool class or @tool decorator, with a name, description, and a callable function. Agents use these tools by matching the tool name from their output to execute actions."
+  },
+  {
+    "question": "What is the purpose of the schema module in LangChain?",
+    "ground_truth": "The schema module defines core data structures like BaseMessage, HumanMessage, AIMessage, SystemMessage, and the Runnable protocol that form the foundation for all LangChain components."
+  },
+  {
+    "question": "How does LangChain handle prompt templates?",
+    "ground_truth": "LangChain uses PromptTemplate and ChatPromptTemplate classes that accept input variables and format them into strings or message lists for LLM calls. They implement the Runnable interface and can be composed in LCEL chains."
+  },
+  {
+    "question": "What is RunnablePassthrough used for?",
+    "ground_truth": "RunnablePassthrough passes input through unchanged, useful in LCEL chains when you need to preserve original input alongside transformed values, often used with RunnableParallel."
+  },
+  {
+    "question": "How does LangChain implement async support?",
+    "ground_truth": "LangChain implements async support through ainvoke, astream, and abatch methods on Runnables. The base Runnable class provides default async implementations that wrap synchronous calls using asyncio."
+  },
+  {
+    "question": "What is the purpose of callbacks in LangChain and how are they passed?",
+    "ground_truth": "Callbacks in LangChain allow observability and logging of chain execution. They are passed via the callbacks parameter in invoke/call methods or configured globally, and propagate through the chain via the config object."
+  },
+  {
+    "question": "How does the ConversationChain manage memory?",
+    "ground_truth": "ConversationChain uses a Memory object (like ConversationBufferMemory) that stores conversation history. On each call, the memory loads previous messages into the prompt context and saves the new exchange after the LLM responds."
+  },
+  {
+    "question": "What is RunnableParallel and when would you use it?",
+    "ground_truth": "RunnableParallel executes multiple Runnables in parallel on the same input and returns a dict of results. It is used in LCEL chains to branch processing, like retrieving documents while also passing through the original query."
+  },
+  {
+    "question": "How does LangChain handle output parsing?",
+    "ground_truth": "LangChain output parsers like StrOutputParser, JsonOutputParser, and PydanticOutputParser implement the Runnable interface and transform raw LLM text output into structured Python objects."
+  },
+  {
+    "question": "What is the invoke method on a Runnable?",
+    "ground_truth": "invoke is the primary synchronous execution method on Runnable, accepting input and an optional config dict. It runs the chain or component and returns the final output."
+  },
+  {
+    "question": "How are LangChain unit tests structured?",
+    "ground_truth": "LangChain unit tests use pytest and are located in libs/langchain/tests/unit_tests. They test individual components in isolation, often mocking LLM calls to avoid real API usage."
+  },
+  {
+    "question": "What does the pipe operator | do in LCEL?",
+    "ground_truth": "The pipe operator | chains two Runnables together, so that the output of the left Runnable becomes the input of the right Runnable. It calls __or__ on Runnable to create a RunnableSequence."
+  },
+  {
+    "question": "How does LangChain support batching of requests?",
+    "ground_truth": "LangChain supports batching via the batch() method on Runnables, which accepts a list of inputs and processes them, potentially in parallel using asyncio. The max_concurrency config controls parallelism."
+  }
+]

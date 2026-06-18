@@ -1,0 +1,34 @@
+# LLM
+groq
+
+# Embeddings (runs locally, no API needed)
+sentence-transformers
+
+# Reranker (runs locally, no API needed)
+# uses same sentence-transformers package above
+
+# Tree-sitter for code chunking (0.22+ API required for tree-sitter-python capsule)
+tree-sitter>=0.22.0
+tree-sitter-python>=0.22.0
+
+# Database
+supabase
+psycopg2-binary
+
+# RAG framework
+langchain
+langchain-community
+rank-bm25
+
+# Evaluation
+ragas
+datasets
+
+# API
+fastapi
+uvicorn
+python-dotenv
+
+# Utilities
+gitpython
+tqdm
